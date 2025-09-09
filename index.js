@@ -1,8 +1,9 @@
 const express = require('express');
 const { connectDB } = require('./config/connDB');
 const mongoose = require('mongoose');
-const authRouter = require('./router/authRouter')
-const StudentRouter = require('./router/studentRouter')
+const authRouter = require('./router/authRouter');
+const studentRouter = require('./router/studentRouter');
+const userRouter = require("./router/userRouter");
 const session = require("express-session");
 
 const app = express();
@@ -23,7 +24,8 @@ connectDB()
 
 
 app.use('/auth', authRouter) 
-app.use('/student', StudentRouter)
+app.use('/student', studentRouter)
+app.use('/users', userRouter)
 
 mongoose.connection.once('connected', () => {
     console.log("MongoDB connected..............");
